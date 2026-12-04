@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girls Trip: Portugal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, giddy, a little glamorous — a postcard from friends.
+   IDEA: a hand-painted azulejo tile panel, cobalt on white, with port-wine accents.
+   PICTURE: layered Lisbon hillside scene, yellow tram climbing, river below.
+   COLOUR and TYPE: cobalt #1b3f94 dominant, tile white, port ruby #8e1b3a accent, tram yellow; Abril Fatface + Work Sans.
+   LAYOUT: full-bleed hero scene with countdown, tile border bands, day schedule with big hanging dates. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1530);
+  --ink:light-dark(#0f1a3a,#eef2ff);
+  --soft:light-dark(#4a5578,#b5c0e0);
+  --cobalt:light-dark(#1b3f94,#6f93ea);
+  --cobaltBg:light-dark(#1b3f94,#14245a);
+  --tile:light-dark(#eef3ff,#14214a);
+  --line:light-dark(#d5def5,#26366b);
+  --port:light-dark(#8e1b3a,#e56b8b);
+  --yellow:#f5c022;
+  --card:light-dark(#ffffff,#111d42);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px);color:var(--cobalt)}
+h3{font-size:22px}
+a{color:var(--cobalt)}
+.band{padding:clamp(32px,4.5vw,68px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:62ch;margin:10px 0 0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--cobaltBg);color:#fff}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:99px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+nav .mark{font-family:"Abril Fatface",serif;font-size:20px;margin-right:8px;padding-left:0}
+@media(max-width:900px){nav{position:static}}
+
+/* hero */
+.hero{background:var(--cobaltBg);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(48px,7.5vw,92px);color:#fff}
+.hero h1 span{color:var(--yellow)}
+.hero p{color:#dbe4ff;font-size:18px;max-width:40ch}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.count div{background:#fff;color:#1b3f94;border-radius:10px;padding:10px 14px;min-width:78px;text-align:center;box-shadow:0 4px 0 #0e2563}
+.count b{display:block;font-family:"Abril Fatface",serif;font-size:clamp(30px,4vw,40px);font-weight:400;line-height:1}
+.count small{font-size:13px;font-weight:600}
+.when{font-weight:600;color:var(--yellow);margin:0}
+.scene{width:100%;aspect-ratio:7/5;display:block}
+.tram{animation:climb 9s ease-in-out infinite alternate}
+@keyframes climb{from{transform:translate(0,0)}to{transform:translate(-120px,52px)}}
+@media (prefers-reduced-motion:reduce){.tram{animation:none}}
+.tiles{height:34px;background-color:var(--cobaltBg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Crect width='34' height='34' fill='%23f4f7ff'/%3E%3Cpath d='M17 3 31 17 17 31 3 17Z' fill='none' stroke='%231b3f94' stroke-width='2.2'/%3E%3Ccircle cx='17' cy='17' r='4.5' fill='%231b3f94'/%3E%3Cpath d='M0 0h6M0 0v6M34 0h-6M34 0v6M0 34h6M0 34v-6M34 34h-6M34 34v-6' stroke='%231b3f94' stroke-width='2.2'/%3E%3C/svg%3E");background-size:34px 34px}
+
+/* route */
+.route{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.map{background:var(--tile);border-radius:16px;padding:10px}
+.map svg{width:100%;height:auto;display:block}
+.legs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.legs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.legs .n{width:44px;height:44px;border-radius:50%;background:var(--cobalt);color:var(--bg);display:grid;place-items:center;font-family:"Abril Fatface",serif;font-size:20px}
+.legs b{display:block}
+.legs span{color:var(--soft);font-size:15px}
+
+/* days */
+.days{display:grid;gap:0;margin-top:24px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:2px solid var(--line)}
+.day .date{font-family:"Abril Fatface",serif;line-height:1}
+.day .date .dn{font-size:64px;color:var(--cobalt);display:block}
+.day .date .dw{font-family:"Work Sans",sans-serif;font-weight:700;font-size:15px;color:var(--port)}
+.day h3{color:var(--ink);margin-bottom:6px}
+.day .where{display:inline-block;font-size:13px;font-weight:700;background:var(--tile);color:var(--cobalt);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.day ul{margin:6px 0 0;padding-left:20px}
+.day li{margin:5px 0}
+.day .tip{margin-top:10px;font-size:15px;color:var(--soft);border-left:3px solid var(--yellow);padding-left:12px}
+.day.today{background:linear-gradient(90deg,var(--tile),transparent);border-radius:0 12px 12px 0}
+.tbd{color:var(--port);font-weight:600}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:6px}.day .date{display:flex;align-items:baseline;gap:10px}.day .date .dn{font-size:48px}}
+
+/* douro */
+.douro{background:light-dark(#6b1530,#2a0c18);color:#fff}
+.douro h2{color:#ffd8e2}
+.douro .lede{color:#f3c7d3}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.dcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px}
+.dcard h3{color:#fff;margin-bottom:8px}
+.dcard p{margin:0;color:#f6dfe6;font-size:15.5px}
+.ports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.port{border-radius:12px;padding:14px;color:#fff;min-height:110px}
+.port b{display:block;font-size:17px}
+.port span{font-size:14px;opacity:.92}
+
+/* eat */
+.eats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.eat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.eat b{display:block;font-size:18px;margin-bottom:4px}
+.eat p{margin:0;color:var(--soft);font-size:15px}
+
+/* logistics */
+.logi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--soft);font-weight:600}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.unit{display:inline-flex;border:2px solid var(--cobalt);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.unit button{border:0;background:transparent;color:var(--cobalt);font:600 15px "Work Sans";padding:8px 16px;min-height:40px;cursor:pointer}
+.unit button[aria-pressed=true]{background:var(--cobalt);color:var(--bg)}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.facts li{background:var(--tile);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.facts b{color:var(--cobalt)}
+
+/* packing + phrases */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:24px}
+.pack{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:18px}
+.pack li{break-inside:avoid}
+.pack label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.pack input{width:20px;height:20px;accent-color:var(--cobalt);flex:none}
+.pack input:checked+span{text-decoration:line-through;color:var(--soft)}
+.prog{height:10px;background:var(--tile);border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--cobalt);width:0;transition:width .3s}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;font:16px "Work Sans";padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.btn{font:600 15px "Work Sans";border:0;border-radius:10px;padding:10px 16px;background:var(--cobalt);color:var(--bg);cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--cobalt);border:2px solid var(--cobalt)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.phr{display:grid;gap:10px;margin-top:10px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph b{color:var(--cobalt)}
+.ph em{color:var(--soft);font-style:normal;font-size:14px;display:block}
+
+/* bingo */
+.bingo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px;max-width:760px}
+.bingo button{aspect-ratio:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 13.5px/1.25 "Work Sans";padding:6px;cursor:pointer;display:grid;place-items:center;text-align:center}
+.bingo button.on{background:var(--cobalt);color:var(--bg);border-color:var(--cobalt)}
+.bingo button.free{background:var(--yellow);color:#1b3f94;border-color:var(--yellow)}
+.bmsg{font-family:"Abril Fatface",serif;font-size:26px;color:var(--port);min-height:34px;margin-top:12px}
+footer{background:var(--cobaltBg);color:#dbe4ff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media(max-width:900px){.hero .wrap,.route,.logi,.two{grid-template-columns:minmax(0,1fr)}.dgrid,.eats{grid-template-columns:repeat(2,minmax(0,1fr))}.ports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dgrid,.eats{grid-template-columns:minmax(0,1fr)}.pack{columns:1}.bingo button{font-size:11.5px}.hero .wrap{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="mark" href="#top">Portugal ’27</a>
+  <a href="#plan">The plan</a>
+  <a href="#douro">Douro &amp; port</a>
+  <a href="#eat">Eat &amp; drink</a>
+  <a href="#know">Good to know</a>
+  <a href="#pack">Packing</a>
+  <a href="#bingo">Bingo</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>The girls do <span>Portugal</span></h1>
+      <p>Lisbon, Sintra’s fairytale palaces, two nights among the Douro vineyards, and a lot of port.</p>
+      <p class="when">Feb 16 – 22, 2027</p>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+    <svg class="scene" viewBox="0 0 700 500" role="img" aria-label="Illustration of a Lisbon hillside with pastel houses, a yellow tram and the river">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c55b8"/><stop offset="1" stop-color="#f7b58c"/></linearGradient>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b86d9"/><stop offset="1" stop-color="#1b3f94"/></linearGradient>
+        <g id="house"><rect width="54" height="70"/><path d="M-4 0 27-22 58 0Z" fill="#c7552f"/><rect x="10" y="16" width="12" height="16" fill="#fff" opacity=".85"/><rect x="32" y="16" width="12" height="16" fill="#fff" opacity=".85"/><rect x="10" y="42" width="12" height="16" fill="#fff" opacity=".85"/><rect x="32" y="42" width="12" height="22" fill="#5a3a2a" opacity=".7"/></g>
+      </defs>
+      <rect width="700" height="500" fill="url(#sky)"/>
+      <circle cx="560" cy="120" r="46" fill="#ffd66b"/>
+      <circle cx="560" cy="120" r="70" fill="#ffd66b" opacity=".18"/>
+      <!-- far bridge + river -->
+      <rect y="300" width="700" height="200" fill="url(#river)"/>
+      <path d="M380 300 380 210M560 300 560 210" stroke="#c0392b" stroke-width="7"/>
+      <path d="M300 300Q380 200 470 300M470 300Q560 200 650 300" fill="none" stroke="#c0392b" stroke-width="3"/>
+      <path d="M300 286H700" stroke="#c0392b" stroke-width="5"/>
+      <!-- castle hill -->
+      <path d="M0 300 0 210Q90 150 200 170 270 182 300 230L300 300Z" fill="#e7b98f"/>
+      <path d="M70 168v-26h14v8h12v-8h14v8h12v-8h14v30" fill="#d39a6a"/>
+      <!-- hillside -->
+      <path d="M0 500 0 330Q200 250 420 300 560 330 700 400V500Z" fill="#f1d3b0"/>
+      <g>
+        <use href="#house" x="30" y="300" fill="#f3e5a8"/>
+        <use href="#house" x="92" y="290" fill="#f5b7b1"/>
+        <use href="#house" x="154" y="286" fill="#a9d3e8"/>
+        <use href="#house" x="216" y="290" fill="#f7f1e3"/>
+        <use href="#house" x="278" y="300" fill="#f6c28b"/>
+        <use href="#house" x="340" y="314" fill="#c9e4c5"/>
+        <use href="#house" x="402" y="326" fill="#f5b7b1"/>
+      </g>
+      <!-- street -->
+      <path d="M0 470 L700 410 700 500 0 500Z" fill="#cfc3b3"/>
+      <path d="M0 462 L700 402" stroke="#7a6a5a" stroke-width="3"/>
+      <path d="M0 478 L700 418" stroke="#7a6a5a" stroke-width="3"/>
+      <!-- tram -->
+      <g class="tram">
+        <g transform="translate(470 358) rotate(-5)">
+          <path d="M60 -44 60 -70" stroke="#333" stroke-width="2"/>
+          <rect x="0" y="-44" width="150" height="62" rx="10" fill="#f5c022"/>
+          <rect x="0" y="6" width="150" height="14" rx="4" fill="#fff"/>
+          <rect x="0" y="-44" width="150" height="10" rx="5" fill="#d9a40f"/>
+          <g fill="#2a3d6e"><rect x="12" y="-28" width="24" height="24" rx="3"/><rect x="44" y="-28" width="24" height="24" rx="3"/><rect x="76" y="-28" width="24" height="24" rx="3"/><rect x="108" y="-28" width="28" height="24" rx="3"/></g>
+          <text x="118" y="-36" font-family="Work Sans" font-weight="700" font-size="9" fill="#1b3f94">28</text>
+          <circle cx="30" cy="22" r="8" fill="#333"/><circle cx="120" cy="22" r="8" fill="#333"/>
+        </g>
+      </g>
+      <path d="M0 362 L700 300" stroke="#333" stroke-width="1.4" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="tiles" aria-hidden="true"></div>
+</header>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="route">
+      <div>
+        <h2>The plan</h2>
+        <p class="lede">Six nights, two bases: Lisbon on either end, the Douro Valley in the middle.</p>
+        <ol class="legs">
+          <li><span class="n">1</span><div><b>Lisbon · 2 nights</b><span>Arrive Feb 16, Sintra day trip Feb 17</span></div></li>
+          <li><span class="n">2</span><div><b>Douro Valley · 2 nights</b><span>Train north Feb 18, port country through Feb 19</span></div></li>
+          <li><span class="n">3</span><div><b>Lisbon · 2 nights</b><span>Back Feb 20, fly home Feb 22</span></div></li>
+        </ol>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 400 420" role="img" aria-label="Map of Portugal showing Lisbon, Sintra, Porto and the Douro Valley">
+          <path d="M150 20 245 28 262 70 300 78 318 118 290 160 296 210 270 240 290 290 262 330 270 380 240 400 140 404 118 376 140 330 112 300 100 260 70 238 88 200 108 150 128 100 132 60Z" fill="var(--card)" stroke="var(--cobalt)" stroke-width="2.5"/>
+          <path d="M155 92C190 86 220 96 250 92 275 88 295 96 312 96" fill="none" stroke="#5b86d9" stroke-width="4" stroke-linecap="round"/>
+          <path d="M84 272C120 260 150 246 184 252" fill="none" stroke="#5b86d9" stroke-width="4" stroke-linecap="round"/>
+          <path d="M92 258 148 90 230 92" fill="none" stroke="var(--port)" stroke-width="3" stroke-dasharray="7 6"/>
+          <g font-family="Work Sans" font-size="15" font-weight="700" fill="var(--ink)">
+            <circle cx="92" cy="262" r="8" fill="var(--port)"/><text x="104" y="282">Lisbon</text>
+            <circle cx="74" cy="244" r="6" fill="var(--cobalt)"/><text x="22" y="228">Sintra</text>
+            <circle cx="148" cy="90" r="6" fill="var(--cobalt)"/><text x="104" y="74">Porto</text>
+            <circle cx="230" cy="92" r="8" fill="var(--port)"/><text x="190" y="122">Douro Valley</text>
+          </g>
+          <text x="22" y="360" font-family="Work Sans" font-size="13" fill="var(--soft)">Atlantic</text>
+          <text x="300" y="380" font-family="Work Sans" font-size="13" fill="var(--soft)">Spain →</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="days" id="days"></div>
+  </div>
+</section>
+
+<div class="tiles" aria-hidden="true"></div>
+
+<section class="band douro" id="douro">
+  <div class="wrap">
+    <h2>Douro Valley &amp; port country</h2>
+    <p class="lede">Terraced vineyards falling to the river, and the place port has come from for centuries. Booked: <b>The Wine House Hotel at Quinta da Pacheca</b>, two nights, Feb 18–20.</p>
+    <div class="dgrid">
+      <div class="dcard"><h3>The hotel</h3><p>An 18th-century manor on a working winery near Lamego. Ask about the wine-barrel rooms out in the vines: each is a small bedroom with its own terrace. The Michelin Guide gives it one Key.</p></div>
+      <div class="dcard"><h3>The tasting</h3><p>Book a tour and tasting at Pacheca itself. They also run cooking classes and picnics if you ask ahead, and there’s a wine shop for bottles to bring home.</p></div>
+      <div class="dcard"><h3>Getting there</h3><p>Fast train Lisbon → Porto Campanhã (about 3 hrs), then a private driver from Porto into the valley (about 1½ hrs to Pacheca). Same plan in reverse on the 20th. Nobody drives after a tasting. <span class="tbd">Driver to be booked</span></p></div>
+      <div class="dcard"><h3>Pinhão</h3><p>A short train ride upriver from Régua. The tiny station is covered in blue-and-white tile panels of the grape harvest, and quintas line the river.</p></div>
+      <div class="dcard"><h3>Lamego</h3><p>Climb (or drive) the zigzag tiled staircase up to the Nossa Senhora dos Remédios sanctuary for views over the town.</p></div>
+      <div class="dcard"><h3>Douro Museum</h3><p>In Régua, about 5 km from the hotel. A good rainy-day hour on how the valley and its wine came to be.</p></div>
+    </div>
+    <h3 style="margin-top:34px;color:#fff">Port, decoded</h3>
+    <div class="ports">
+      <div class="port" style="background:#a11a3c"><b>Ruby</b><span>Young, fruity, deep red. The easy starter.</span></div>
+      <div class="port" style="background:#9a5a22"><b>Tawny</b><span>Aged in wood: nutty, caramel. Try a 10- or 20-year.</span></div>
+      <div class="port" style="background:#c9a640;color:#2a1a00"><b>White</b><span>Ask for a “portónico”: white port and tonic over ice.</span></div>
+      <div class="port" style="background:#4a0e22"><b>Vintage</b><span>The special-occasion bottle from a single great year.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="eat">
+  <div class="wrap">
+    <h2>Eat &amp; drink list</h2>
+    <p class="lede">Things to try before the plane home. Tap the ones you’ve had.</p>
+    <div class="eats" id="eats"></div>
+  </div>
+</section>
+
+<div class="tiles" aria-hidden="true"></div>
+
+<section class="band" id="know">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="logi">
+      <div>
+        <h3>February weather</h3>
+        <div class="unit" role="group" aria-label="Temperature units">
+          <button type="button" id="uF" aria-pressed="true">°F</button><button type="button" id="uC" aria-pressed="false">°C</button>
+        </div>
+        <table>
+          <thead><tr><th>Place</th><th class="num" style="text-align:right">Typical high</th><th class="num" style="text-align:right">Typical low</th></tr></thead>
+          <tbody id="wx"></tbody>
+        </table>
+        <p style="color:var(--soft);font-size:14px;margin-top:8px">Typical February averages, not a forecast. Expect some rain and chilly nights, especially in the valley.</p>
+      </div>
+      <div>
+        <h3>Quick facts</h3>
+        <ul class="facts" style="margin-top:12px">
+          <li><b>Money:</b> euros. Cards work almost everywhere; carry a little cash for cafés and tips.</li>
+          <li><b>Time:</b> Lisbon is 7 hours ahead of Denver in February.</li>
+          <li><b>Plugs:</b> Type F (European round pins), 230V. Bring adapters.</li>
+          <li><b>Sintra tickets:</b> Pena Palace and Quinta da Regaleira use timed entry. Book ahead.</li>
+          <li><b>Shoes:</b> Lisbon is hilly with slick stone pavements. Wear grippy, comfy flats.</li>
+          <li><b>Tipping:</b> not expected. Rounding up or about 5–10% for great service is plenty.</li>
+          <li><b>Hotels:</b> Quinta da Pacheca, Feb 18–20 (booked). Lisbon Feb 20–22: Baixa area. Lisbon Feb 16–18: <span class="tbd">to be added</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pack" style="background:var(--tile)">
+  <div class="wrap">
+    <h2>Packing &amp; phrases</h2>
+    <div class="two">
+      <div>
+        <h3>Packing list</h3>
+        <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+        <p id="packCount" style="color:var(--soft);font-size:14px;margin:6px 0 0"></p>
+        <ul class="pack" id="packList"></ul>
+        <form class="add" id="addForm">
+          <label for="newItem" style="position:absolute;left:-9999px">Add an item</label>
+          <input id="newItem" placeholder="Add something…" autocomplete="off">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <button class="btn ghost" type="button" id="resetPack" style="margin-top:10px">Uncheck all</button>
+      </div>
+      <div>
+        <h3>Portuguese for the trip</h3>
+        <div class="phr" id="phr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bingo">
+  <div class="wrap">
+    <h2>Girls-trip bingo</h2>
+    <p class="lede">Tap a square when it happens. Five in a row and the next round of port is on whoever’s losing.</p>
+    <div class="bingo" id="board"></div>
+    <div class="bmsg" id="bmsg" aria-live="polite"></div>
+    <button class="btn ghost" type="button" id="resetBingo">New card</button>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><span>Portugal · Feb 16–22, 2027</span><span>Saúde!</span></div></footer>
+
+<script>
+{
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* countdown: arrival Feb 16 2027, morning in Lisbon (UTC+0 in Feb) */
+const start=new Date(Date.UTC(2027,1,16,8,0,0)), end=new Date(Date.UTC(2027,1,22,23,0,0));
+const cEl=document.getElementById('count');
+function tick(){
+  const now=new Date(), ms=start-now;
+  if(ms>0){
+    const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    cEl.innerHTML=[[d,'days'],[h,'hours'],[m,'minutes']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('');
+  } else if(now<end){
+    cEl.innerHTML='<div><b>Now!</b><small>We’re in Portugal</small></div>';
+  } else cEl.innerHTML='<div><b>Obrigada</b><small>Until next time</small></div>';
+}
+tick();setInterval(tick,30000);
+
+/* itinerary */
+const days=[
+ {d:16,w:'Tuesday',t:'Olá, Lisboa!',p:'Lisbon',i:['Land in Lisbon (overnight flights from the U.S. leave the 15th) and check in','Shake off the flight with a slow wander through Baixa and Chiado','Sunset drink at a miradouro (Senhora do Monte or Santa Catarina)','Easy first dinner and an early night'],tip:'Push through to a normal bedtime. Day two is a big one.'},
+ {d:17,w:'Wednesday',t:'Day trip to Sintra',p:'Sintra',i:['Train from Rossio station, about 40 minutes','Pena Palace: the red-and-yellow hilltop palace (timed tickets)','Quinta da Regaleira and its spiral Initiation Well','Travesseiros pastries at Piriquita in town','Optional: Cabo da Roca cliffs and Cascais on the way back'],tip:'Go early. Winter means fewer crowds, but Sintra can be foggy and cooler than Lisbon, so bring a layer.'},
+ {d:18,w:'Thursday',t:'North to the Douro',p:'Douro Valley',i:['Morning fast train, Lisbon → Porto Campanhã (about 3 hrs)','Private driver meets you at Campanhã for the ride into the valley (about 1½ hrs)','Check in at Quinta da Pacheca (The Wine House Hotel)','Welcome glass on the terrace and dinner at the hotel restaurant'],tip:'Book the Alfa Pendular fast train ahead for the best fares, and share your train number with the driver so they can track any delay.'},
+ {d:19,w:'Friday',t:'Port & vineyards',p:'Douro Valley',i:['Winery tour and port tasting at Pacheca','Lunch with a view, maybe a picnic if the weather holds','Afternoon with a local driver or guided wine tour: Pinhão (tile-covered station, more quintas) or Lamego’s staircase','Long, lazy dinner with Douro reds'],tip:'Ship wine home or pack bottles in a padded wine sleeve in checked bags.'},
+ {d:20,w:'Saturday',t:'Back to Lisbon',p:'Lisbon',i:['Check out of Pacheca; private driver to Porto (about 1½ hrs)','Optional: lunch in Porto near São Bento station','Fast train Porto Campanhã → Lisbon (about 3 hrs)','Check in to the Baixa hotel, then walk up to Alfama for a fado dinner'],tip:'Baixa is flat and central: Rossio, Praça do Comércio and the Chiado shops are all on foot. Book fado ahead for a Saturday night. Small rooms fill up.'},
+ {d:21,w:'Sunday',t:'Last full day',p:'Lisbon',i:['Belém: Jerónimos Monastery and pastéis de nata at the original bakery','LX Factory for shopping and brunch','Ride Tram 28 through the old neighbourhoods','Farewell dinner (dress up!)'],tip:'Pastéis de Belém is busiest late morning. The sit-down rooms inside move faster than the takeaway line.'},
+ {d:22,w:'Monday',t:'Até já, Portugal',p:'Lisbon',i:['One last bica and nata','Head to the airport for the flight home'],tip:'Lisbon airport is close to the centre, about 20–30 minutes by taxi.'}
+];
+const now=new Date(),isToday=d=>now.getFullYear()===2027&&now.getMonth()===1&&now.getDate()===d;
+document.getElementById('days').innerHTML=days.map(x=>`<article class="day${isToday(x.d)?' today':''}"><div class="date"><span class="dn">${x.d}</span><span class="dw">${x.w}, Feb</span></div><div><span class="where">${x.p}</span><h3>${x.t}</h3><ul>${x.i.map(s=>`<li>${s}</li>`).join('')}</ul><p class="tip">${x.tip}</p></div></article>`).join('');
+
+/* eats */
+const eats=[['Pastel de nata','Custard tart, warm, with cinnamon and powdered sugar on top.'],['Bifana','Garlicky pork sandwich. The perfect cheap lunch.'],['Ginjinha','Sour-cherry liqueur, a shot from a tiny Rossio bar, ideally “com elas” (with the cherries).'],['Bacalhau à Brás','Salt cod scrambled with egg, onions and crispy potato.'],['Vinho verde','Light, slightly fizzy “green wine”. Great with seafood.'],['Polvo à lagareiro','Roast octopus drowned in olive oil and garlic.'],['Grilled sardines','Simple and smoky. A Lisbon classic.'],['Travesseiro','Sintra’s almond-cream puff pastry “pillow”.'],['Portónico','White port and tonic. The aperitivo of the trip.']];
+let ate=store.get('pt-eats',[]);
+const eEl=document.getElementById('eats');
+function drawEats(){eEl.innerHTML=eats.map(([n,d],i)=>`<button type="button" class="eat" data-i="${i}" aria-pressed="${ate.includes(i)}" style="text-align:left;cursor:pointer;font:inherit;color:inherit;${ate.includes(i)?'border-color:var(--port);background:var(--tile)':''}"><b>${ate.includes(i)?'✓ ':''}${n}</b><p>${d}</p></button>`).join('')}
+eEl.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;ate=ate.includes(i)?ate.filter(x=>x!==i):[...ate,i];store.set('pt-eats',ate);drawEats()});
+drawEats();
+
+/* weather (typical Feb averages, °F) */
+const wx=[['Lisbon',60,48],['Sintra',57,46],['Douro Valley',55,37]];
+let unit=store.get('pt-unit','F');
+const cv=f=>unit==='F'?Math.round(f)+'°F':Math.round((f-32)*5/9)+'°C';
+function drawWx(){document.getElementById('wx').innerHTML=wx.map(([p,h,l])=>`<tr><td>${p}</td><td class="num">${cv(h)}</td><td class="num">${cv(l)}</td></tr>`).join('');document.getElementById('uF').setAttribute('aria-pressed',unit==='F');document.getElementById('uC').setAttribute('aria-pressed',unit==='C')}
+document.getElementById('uF').onclick=()=>{unit='F';store.set('pt-unit',unit);drawWx()};
+document.getElementById('uC').onclick=()=>{unit='C';store.set('pt-unit',unit);drawWx()};
+drawWx();
+
+/* packing */
+const baseItems=['Passport','Plug adapters','Comfy walking flats','Rain jacket or umbrella','Warm layer for evenings','Scarf','Something dressy for fado night','Padded wine sleeves','Crossbody bag','Portable charger','Sunglasses','Any meds and copies of prescriptions'];
+let items=store.get('pt-items',baseItems), done=store.get('pt-done',[]);
+const pl=document.getElementById('packList');
+function drawPack(){
+  pl.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${done.includes(t)?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+  const n=items.filter(t=>done.includes(t)).length;
+  document.getElementById('bar').style.width=(items.length?n/items.length*100:0)+'%';
+  document.getElementById('packCount').textContent=`${n} of ${items.length} packed`;
+}
+pl.addEventListener('change',e=>{const t=items[+e.target.dataset.i];done=e.target.checked?[...done,t]:done.filter(x=>x!==t);store.set('pt-done',done);drawPack()});
+document.getElementById('addForm').addEventListener('submit',e=>{e.preventDefault();const f=document.getElementById('newItem'),v=f.value.trim();if(v&&!items.includes(v)){items=[...items,v];store.set('pt-items',items);drawPack()}f.value=''});
+document.getElementById('resetPack').onclick=()=>{done=[];store.set('pt-done',done);drawPack()};
+drawPack();
+
+/* phrases */
+const ph=[['Olá / Bom dia','Hello / Good morning','oh-LAH / bohm DEE-ah'],['Obrigada','Thank you (said by a woman)','oh-bree-GAH-dah'],['Por favor','Please','poor fah-VOR'],['Saúde!','Cheers!','sah-OO-deh'],['Mais um copo, por favor','One more glass, please','mysh oom KOH-poo'],['A conta, por favor','The bill, please','ah KOHN-tah'],['Onde é a casa de banho?','Where’s the restroom?','OHN-deh eh ah KAH-zah deh BAH-nyoo'],['Uma bica','An espresso (Lisbon-style)','OO-mah BEE-kah']];
+document.getElementById('phr').innerHTML=ph.map(([p,e,s])=>`<div class="ph"><div><b>${p}</b><em>${s}</em></div><div>${e}</div></div>`).join('');
+
+/* bingo */
+const sq=['Someone says “just one more” port','Tram 28 selfie','Get lost in Alfama','Pastel de nata before 10am','Hear fado live','A local thinks we’re Spanish','Climb a hill we regret','Buy azulejo tiles','Ginjinha shot','Someone naps on the train','Sunset at a miradouro','Wine-barrel room photo','FREE','Pena Palace in the fog','Ship or smuggle wine home','Sardines!','Someone’s shoes give up','Order in Portuguese','Cork souvenir','Group photo with the Douro behind us','Spiral well at Regaleira','Shop LX Factory','Dinner after 9pm','Portónico on a terrace','Missed a train (almost)'];
+let card=store.get('pt-card',null), hits=store.get('pt-hits',[12]);
+function newCard(){const a=sq.filter(s=>s!=='FREE');for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.splice(12,0,'FREE');card=a;hits=[12];store.set('pt-card',card);store.set('pt-hits',hits)}
+if(!Array.isArray(card)||card.length!==25)newCard();
+const board=document.getElementById('board');
+const lines=[];for(let r=0;r<5;r++){lines.push([0,1,2,3,4].map(c=>r*5+c));lines.push([0,1,2,3,4].map(c=>c*5+r))}lines.push([0,6,12,18,24],[4,8,12,16,20]);
+function drawBingo(){
+  board.innerHTML=card.map((s,i)=>`<button type="button" data-i="${i}" class="${i===12?'free':hits.includes(i)?'on':''}" aria-pressed="${hits.includes(i)}">${esc(s==='FREE'?'Free: we made it!':s)}</button>`).join('');
+  const n=lines.filter(l=>l.every(i=>hits.includes(i))).length;
+  document.getElementById('bmsg').textContent=n?`Bingo${n>1?' ×'+n:''}! Saúde!`:'';
+}
+board.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(i===12)return;hits=hits.includes(i)?hits.filter(x=>x!==i):[...hits,i];store.set('pt-hits',hits);drawBingo()});
+document.getElementById('resetBingo').onclick=()=>{newCard();drawBingo()};
+drawBingo();
+}
+</script>
+</body>
+</html>
